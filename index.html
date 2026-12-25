@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مطعم تاج | الغبرة، مسقط</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Cairo:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      :root {
+        --x-bg: #120a0c;
+        --x-surface: #1d1114;
+        --x-surface-2: #29161b;
+        --x-maroon: #4a0e1b;
+        --x-red: #7d1528;
+        --x-ink: #f7ede7;
+        --x-muted: #cbb7af;
+        --x-line: rgb(233 190 170 / 0.18);
+        --x-line-strong: rgb(233 190 170 / 0.38);
+        --x-on-metal: #2a0c13;
+        --x-metal: linear-gradient(115deg, #f6e1d3 0%, #dca58c 28%, #fbeade 50%, #c78a72 74%, #f1d1bf 100%);
+        --x-glass: rgb(29 17 20 / 0.62);
+        --x-arch: 999px 999px var(--r-m) var(--r-m) / 140px 140px var(--r-m) var(--r-m);
+        --x-display-en: "Playfair Display", "Times New Roman", Georgia, serif;
+        --x-display-ar: "Reem Kufi", "Amiri", "Cairo", serif;
+        --x-body-ar: "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+        --x-display: var(--x-display-ar);
+      }
+      html[lang="en"] { --x-display: var(--x-display-en); }
+      html[lang="ar"] .x-en, html[lang="en"] .x-ar { display: none !important; }
+      body {
+        background:
+          radial-gradient(1200px 600px at 85% -10%, rgb(125 21 40 / 0.45), transparent 60%),
+          radial-gradient(900px 500px at 0% 40%, rgb(74 14 27 / 0.5), transparent 60%),
+          var(--x-bg);
+        background-attachment: fixed;
+        color: var(--x-ink);
+      }
+      html[lang="ar"] body { font-family: var(--x-body-ar); }
+      html[lang="ar"] .page { font-family: var(--x-body-ar); }
+      .page { gap: 0; padding-block: 0 48px; }
+      .main { gap: 0; }
+      .x-gold { color: #efc9b4; background: var(--x-metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+      .x-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+      /* header */
+      .x-header {
+        position: sticky; top: 10px; z-index: 30; margin-top: 10px;
+        display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px;
+        border-radius: var(--r-pill); background: var(--x-glass); border: 1px solid var(--x-line);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+      }
+      html[dir="rtl"] .x-header { padding: 8px 18px 8px 8px; }
+      .x-brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; font: 600 22px/1 var(--x-display); white-space: nowrap; }
+      .x-brand small { font: var(--type-caption); color: var(--x-muted); }
+      .x-menu { display: flex; gap: 2px; margin-inline-start: auto; }
+      .x-menu a { padding: 10px 14px; border-radius: var(--r-pill); color: var(--x-muted); text-decoration: none; font: var(--type-label); font-family: inherit; }
+      .x-menu a:hover { color: var(--x-ink); background: rgb(255 255 255 / 0.06); }
+      .x-lang { display: flex; padding: 3px; border-radius: var(--r-pill); border: 1px solid var(--x-line-strong); flex: none; }
+      .x-lang button {
+        min-height: 38px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--x-muted);
+        font: 600 14px/1 var(--x-body-ar); cursor: pointer;
+      }
+      .x-lang button[lang="en"] { font-family: var(--sans); }
+      .x-lang button[aria-pressed="true"] { background: var(--x-metal); color: var(--x-on-metal); }
+      @media (max-width: 899px) { .x-menu { display: none; } .x-lang { margin-inline-start: auto; } }
+      @media (max-width: 599px) { .x-lang button { min-height: var(--tap); } .x-brand small { display: none; } }
+
+      /* buttons */
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--tap); padding: 0 20px;
+        border-radius: var(--r-pill); border: 1px solid var(--x-line-strong); color: var(--x-ink); background: rgb(255 255 255 / 0.04);
+        font-weight: 600; font-size: 15px; line-height: 1.1; font-family: inherit; text-decoration: none; cursor: pointer;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick);
+      }
+      .x-btn:hover { transform: translateY(-1px); background: rgb(255 255 255 / 0.09); }
+      .x-btn svg { width: 20px; height: 20px; flex: none; }
+      .x-btn--metal { border: 0; background: var(--x-metal); background-size: 200% 100%; color: var(--x-on-metal); box-shadow: 0 10px 30px rgb(220 165 140 / 0.25); }
+      .x-btn--metal:hover { background: var(--x-metal); background-size: 200% 100%; background-position: 100% 0; box-shadow: 0 14px 40px rgb(220 165 140 / 0.35); }
+      .x-btn--big { min-height: 60px; padding: 0 28px; font-size: 18px; }
+      .x-btn[disabled], .x-btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      /* hero */
+      .x-hero { position: relative; margin-top: 18px; min-height: min(78vh, 680px); display: grid; align-items: end; border-radius: var(--x-arch); overflow: hidden; isolation: isolate; }
+      .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(18 10 12 / 0.15) 0%, rgb(40 8 16 / 0.55) 45%, rgb(18 10 12 / 0.95) 100%); }
+      .x-hero::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgb(246 225 211 / 0.45); border-radius: var(--x-arch); pointer-events: none; }
+      .x-hero__copy { padding: 120px clamp(24px, 6vw, 72px) clamp(32px, 5vw, 64px); display: grid; gap: 18px; max-width: 760px; }
+      .x-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: var(--type-label); font-family: inherit; letter-spacing: 0.04em; color: var(--x-muted); }
+      .x-eyebrow::before { content: ""; width: 12px; height: 16px; border: 1.5px solid #dca58c; border-radius: 999px 999px 2px 2px / 9px 9px 2px 2px; }
+      .x-hero h1 { font: 600 clamp(48px, 9vw, 104px)/1.02 var(--x-display); letter-spacing: -0.01em; }
+      html[lang="ar"] .x-hero h1 { line-height: 1.2; }
+      .x-hero__tag { font: 500 clamp(18px, 2.4vw, 24px)/1.4 var(--x-display); color: var(--x-ink); max-width: 30ch; }
+      .x-rating { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 8px 16px 8px 10px; border-radius: var(--r-pill); background: rgb(18 10 12 / 0.55); border: 1px solid var(--x-line-strong); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font: var(--type-label); font-family: inherit; }
+      html[dir="rtl"] .x-rating { padding: 8px 10px 8px 16px; }
+      .x-rating b { display: inline-grid; place-items: center; min-width: 52px; height: 30px; padding: 0 8px; border-radius: var(--r-pill); background: var(--x-metal); color: var(--x-on-metal); font: 600 15px/1 var(--sans); }
+      @media (max-width: 599px) {
+        .x-hero { --x-arch: 999px 999px var(--r-m) var(--r-m) / 90px 90px var(--r-m) var(--r-m); min-height: 640px; }
+        .x-hero .x-row .x-btn { flex: 1 1 100%; }
+      }
+
+      /* marquee */
+      .x-marquee { margin: 28px 0 8px; overflow: hidden; direction: ltr; border-block: 1px solid var(--x-line); padding: 16px 0;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+      .x-marquee__track { display: flex; width: max-content; animation: x-scroll 48s linear infinite; }
+      .x-marquee__track > div { display: flex; }
+      html[lang="ar"] .x-marquee__track { animation-direction: reverse; }
+      .x-marquee:hover .x-marquee__track { animation-play-state: paused; }
+      .x-marquee__item { display: inline-flex; align-items: center; gap: 28px; padding-inline-end: 28px; font: 500 clamp(22px, 3vw, 32px)/1.2 var(--x-display); white-space: nowrap; }
+      .x-marquee__item::after { content: "✦"; font-size: 14px; color: #dca58c; }
+      @keyframes x-scroll { to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { .x-marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .x-marquee__track > [aria-hidden] { display: none; } }
+
+      /* sections */
+      .x-section { padding-top: clamp(64px, 9vw, 112px); scroll-margin-top: 80px; }
+      .x-head { display: grid; gap: 12px; margin-bottom: 32px; max-width: 720px; }
+      .x-head h2 { font: 600 clamp(32px, 5vw, 52px)/1.15 var(--x-display); }
+      .x-head p.x-sub { color: var(--x-muted); font-size: 16px; line-height: 1.6; }
+      .x-tag { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 12px; border-radius: var(--r-pill); border: 1px dashed var(--x-line-strong); color: var(--x-muted); font: var(--type-tag); font-family: inherit; }
+
+      /* trust strip */
+      .x-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--x-line); border-radius: var(--r-l); background: linear-gradient(180deg, var(--x-surface-2), var(--x-surface)); overflow: hidden; }
+      .x-trust > div { padding: 28px 24px; display: grid; gap: 8px; align-content: start; border-inline-start: 1px solid var(--x-line); }
+      .x-trust > div:first-child { border-inline-start: 0; }
+      .x-trust__fig { font: 600 clamp(34px, 4vw, 48px)/1.1 var(--x-display); }
+      .x-trust__fig.x-num { font-family: var(--x-display-en); }
+      .x-trust p { color: var(--x-muted); line-height: 1.55; }
+      .x-trust strong { color: var(--x-ink); font-weight: 600; }
+      @media (max-width: 899px) { .x-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x-trust > div:nth-child(3) { border-inline-start: 0; } .x-trust > div:nth-child(n+3) { border-top: 1px solid var(--x-line); } }
+      @media (max-width: 599px) { .x-trust { grid-template-columns: 1fr; } .x-trust > div { border-inline-start: 0; } .x-trust > div + div { border-top: 1px solid var(--x-line); } }
+
+      /* menu */
+      .x-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px; margin-bottom: 24px; border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-surface); width: max-content; max-width: 100%; }
+      .x-tabs::-webkit-scrollbar { display: none; }
+      .x-tabs button { flex: none; min-height: var(--tap); padding: 0 18px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--x-muted); font-weight: 600; font-size: 15px; line-height: 1; font-family: inherit; cursor: pointer; white-space: nowrap; }
+      .x-tabs button:hover { color: var(--x-ink); }
+      .x-tabs button[aria-selected="true"] { background: var(--x-metal); color: var(--x-on-metal); }
+      .x-menuwrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+      @media (max-width: 899px) { .x-menuwrap { grid-template-columns: 1fr; } }
+      .x-dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+      .x-dish {
+        position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 64px 22px 22px;
+        border-radius: 999px 999px var(--r-m) var(--r-m) / 90px 90px var(--r-m) var(--r-m);
+        background: linear-gradient(180deg, var(--x-surface-2) 0%, var(--x-surface) 100%); border: 1px solid var(--x-line);
+        text-align: center; transition: transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick);
+        animation: x-fade 0.5s var(--ease-out) both;
+      }
+      .x-dish:hover { transform: translateY(-3px); border-color: var(--x-line-strong); }
+      .x-dish::before { content: ""; position: absolute; top: 22px; left: 50%; width: 22px; height: 28px; transform: translateX(-50%); border: 1.5px solid #dca58c; border-radius: 999px 999px 3px 3px / 16px 16px 3px 3px; opacity: 0.8; }
+      .x-dish h3 { font: 600 22px/1.25 var(--x-display); }
+      .x-dish p { color: var(--x-muted); font-size: 14px; line-height: 1.55; }
+      .x-dish .x-price { font: var(--type-tag); font-family: inherit; color: var(--x-muted); letter-spacing: 0.02em; }
+      .x-fav { position: absolute; top: 16px; inset-inline-end: 16px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--x-metal); color: var(--x-on-metal); font-weight: 600; font-size: 12px; line-height: 1.3; font-family: inherit; }
+      .x-dish .x-btn { width: 100%; font-size: 14px; }
+      .x-qty { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--x-line-strong); border-radius: var(--r-pill); padding: 3px; }
+      .x-qty button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.08); color: var(--x-ink); font: 600 18px/1 var(--sans); cursor: pointer; }
+      .x-qty button:hover { background: rgb(255 255 255 / 0.16); }
+      .x-qty span { font-weight: 600; font-size: 14px; line-height: 1.2; font-family: inherit; }
+      @keyframes x-fade { from { opacity: 0; transform: translateY(10px); } }
+      @media (prefers-reduced-motion: reduce) { .x-dish { animation: none; } }
+
+      .x-cart { position: sticky; top: 90px; display: grid; gap: 16px; padding: 24px; border-radius: var(--r-l); background: var(--x-glass); border: 1px solid var(--x-line-strong); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); scroll-margin-top: 90px; }
+      .x-cart h3 { font: 600 24px/1.2 var(--x-display); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .x-count { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: var(--r-pill); background: var(--x-metal); color: var(--x-on-metal); font: 600 14px/1 var(--sans); }
+      .x-cart ul { list-style: none; margin: 0; padding: 0; display: grid; }
+      .x-cart li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--x-line); }
+      .x-cart li .x-qty { flex: none; }
+      .x-empty { color: var(--x-muted); font-size: 14px; line-height: 1.6; }
+      .x-note { color: var(--x-muted); font-size: 12px; line-height: 1.5; }
+      .x-linkbtn { justify-self: start; background: none; border: 0; padding: 8px 0; color: var(--x-muted); text-decoration: underline; font: var(--type-small); font-family: inherit; cursor: pointer; min-height: var(--tap); }
+      @media (max-width: 899px) { .x-cart { position: static; } }
+
+      /* enquiry */
+      .x-enquiry { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: stretch; }
+      @media (max-width: 899px) { .x-enquiry { grid-template-columns: 1fr; } }
+      .x-panel { padding: clamp(24px, 4vw, 40px); border-radius: var(--r-l); border: 1px solid var(--x-line); background: linear-gradient(180deg, var(--x-surface-2), var(--x-surface)); }
+      .x-panel--arch { border-radius: var(--x-arch); padding-top: 96px; text-align: center; display: grid; gap: 16px; align-content: start; background: radial-gradient(circle at 50% 0%, rgb(125 21 40 / 0.55), transparent 65%), var(--x-surface); }
+      .x-panel--arch h3 { font: 600 clamp(26px, 3vw, 34px)/1.2 var(--x-display); }
+      .x-panel--arch p { color: var(--x-muted); line-height: 1.6; }
+      .x-panel--arch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .x-panel--arch li { padding: 12px; border-radius: var(--r-s); border: 1px solid var(--x-line); }
+      .x-form { display: grid; gap: 16px; }
+      .x-types { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+      .x-types legend, .x-field > span { font: var(--type-label); font-family: inherit; color: var(--x-muted); margin-bottom: 8px; padding: 0; }
+      .x-types label { position: relative; }
+      .x-types input { position: absolute; opacity: 0; inset: 0; }
+      .x-types label span { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--x-line-strong); cursor: pointer; font-weight: 600; font-size: 14px; line-height: 1; font-family: inherit; }
+      .x-types input:checked + span { background: var(--x-metal); color: var(--x-on-metal); border-color: transparent; }
+      .x-types input:focus-visible + span { outline: 2px solid #dca58c; outline-offset: 3px; }
+      .x-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 599px) { .x-grid2 { grid-template-columns: 1fr; } }
+      .x-field { display: grid; }
+      .x-field input, .x-field textarea, .x-field select {
+        width: 100%; min-height: var(--tap); padding: 10px 14px; border-radius: var(--r-s); border: 1px solid var(--x-line-strong);
+        background: rgb(0 0 0 / 0.25); color: var(--x-ink); font-weight: 400; font-size: 16px; line-height: 1.4; font-family: inherit; color-scheme: dark;
+      }
+      .x-field textarea { min-height: 96px; resize: vertical; }
+      .x-field input:focus, .x-field textarea:focus { outline: 2px solid #dca58c; outline-offset: 1px; }
+
+      /* visit */
+      .x-visit { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; }
+      @media (max-width: 899px) { .x-visit { grid-template-columns: 1fr; } }
+      .x-visit h3 { font: 600 clamp(28px, 3.4vw, 40px)/1.2 var(--x-display); margin-bottom: 8px; }
+      .x-facts { margin: 24px 0; display: grid; gap: 0; }
+      .x-facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--x-line); }
+      .x-facts dt { color: var(--x-muted); font: var(--type-label); font-family: inherit; }
+      .x-facts dd { margin: 0; line-height: 1.6; }
+      .x-facts a { text-decoration: none; border-bottom: 1px solid var(--x-line-strong); }
+      @media (max-width: 599px) { .x-facts > div { grid-template-columns: 1fr; gap: 4px; } }
+      .x-cta { display: grid; gap: 18px; align-content: center; justify-items: center; text-align: center; padding: clamp(32px, 5vw, 48px); border-radius: var(--x-arch); padding-top: 100px; background: radial-gradient(circle at 50% 10%, rgb(125 21 40 / 0.7), transparent 70%), var(--x-surface); border: 1px solid var(--x-line-strong); }
+      .x-cta h3 { margin: 0; }
+      .x-cta p { color: var(--x-muted); }
+
+      /* reveal */
+      html.x-js .x-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+      html.x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { html.x-js .x-reveal { opacity: 1; transform: none; transition: none; } }
+
+      /* floating + mobile bar */
+      .x-float { position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 40; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--x-metal); color: var(--x-on-metal); box-shadow: 0 14px 40px rgb(0 0 0 / 0.45); }
+      .x-float svg { width: 30px; height: 30px; }
+      .x-float::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(220 165 140 / 0.6); animation: x-pulse 2.4s var(--ease-out) infinite; }
+      @keyframes x-pulse { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .x-float::after { animation: none; } }
+      .x-bar { display: none; }
+      @media (max-width: 760px) {
+        .x-float { display: none; }
+        .x-bar { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; padding: 8px; border-radius: var(--r-pill); background: var(--x-glass); border: 1px solid var(--x-line-strong); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); box-shadow: 0 10px 40px rgb(0 0 0 / 0.5); }
+        .x-bar .x-btn { min-height: 48px; padding: 0 16px; }
+        .x-bar .x-btn--metal { flex: 1; }
+        .page { padding-bottom: 110px; }
+      }
+
+      .x-lang button[aria-pressed="true"], .x-rating b, .x-btn--metal, .x-btn--metal:hover, .x-tabs button[aria-selected="true"], .x-fav, .x-count, .x-types input:checked + span, .x-float { background-color: #e3b7a1; }
+      .x-btn { background-color: #24151a; }
+      .x-btn:hover { background-color: #2f1c22; }
+      .x-btn--metal, .x-btn--metal:hover { background-color: #e3b7a1; }
+      .x-brand { min-height: var(--tap); min-width: var(--tap); align-items: center; justify-content: center; }
+      .x-facts a { display: inline-flex; align-items: center; min-height: var(--tap); }
+      .foot { margin-top: 72px; border-top-color: var(--x-line); color: var(--x-muted); }
+      .foot a { color: var(--x-ink); }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="x-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></symbol>
+      <symbol id="x-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="x-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    </svg>
+    <div class="page" id="top">
+      <header class="x-header">
+        <a class="x-brand" href="#top"><span class="x-gold"><span class="x-ar">تاج</span><span class="x-en">Taj</span></span><small><span class="x-ar">الغبرة · مسقط</span><span class="x-en">Al Ghubrah · Muscat</span></small></a>
+        <nav class="x-menu" aria-label="Sections">
+          <a href="#menu"><span class="x-ar">القائمة</span><span class="x-en">Menu</span></a>
+          <a href="#why"><span class="x-ar">لماذا تاج</span><span class="x-en">Why Taj</span></a>
+          <a href="#enquire"><span class="x-ar">الحجز والمناسبات</span><span class="x-en">Bookings</span></a>
+          <a href="#visit"><span class="x-ar">زورونا</span><span class="x-en">Visit</span></a>
+        </nav>
+        <div class="x-lang" role="group" aria-label="Language / اللغة">
+          <button type="button" lang="ar" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="x-hero" aria-labelledby="hero-title">
+          <img src="taj_hero.png" alt="Families dining together at Taj Restaurant in Muscat" data-alt-ar="عائلات تتناول الطعام في مطعم تاج بمسقط" data-alt-en="Families dining together at Taj Restaurant in Muscat" />
+          <div class="x-hero__copy">
+            <p class="x-eyebrow"><span class="x-ar">الغبرة · مسقط · سلطنة عُمان</span><span class="x-en">Al Ghubrah · Muscat · Oman</span></p>
+            <h1 id="hero-title"><span class="x-ar">مطعم <span class="x-gold">تاج</span></span><span class="x-en"><span class="x-gold">Taj</span> Restaurant</span></h1>
+            <p class="x-hero__tag"><span class="x-ar">نكهات غنية وأطباق سخية في الغبرة</span><span class="x-en">Rich flavours, generous plates in Al Ghubrah</span></p>
+            <p class="x-rating"><b>4.7 ★</b><span class="x-ar">تقييم Google من <span class="x-ltr">1,478</span> مراجعة</span><span class="x-en">Google rating from 1,478 reviews</span></p>
+            <div class="x-row">
+              <a class="x-btn x-btn--metal x-btn--big" href="https://wa.me/96878006100" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-wa"/></svg><span class="x-ar">اطلب عبر واتساب</span><span class="x-en">Order on WhatsApp</span></a>
+              <a class="x-btn" href="tel:+96878006100"><svg aria-hidden="true"><use href="#x-phone"/></svg><span class="x-ltr">+968 7800 6100</span></a>
+              <a class="x-btn" href="tel:+96871514100"><svg aria-hidden="true"><use href="#x-phone"/></svg><span class="x-ltr">+968 7151 4100</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-marquee" aria-hidden="true"><div class="x-marquee__track" id="marquee"></div></div>
+
+        <section class="x-section" id="why" aria-labelledby="why-title">
+          <div class="x-head x-reveal">
+            <p class="x-eyebrow"><span class="x-ar">لماذا تاج</span><span class="x-en">Why Taj</span></p>
+            <h2 id="why-title"><span class="x-ar">قرابة <span class="x-gold">1,500</span> ضيف قالوا كلمتهم.</span><span class="x-en">Nearly <span class="x-gold">1,500</span> diners have had their say.</span></h2>
+          </div>
+          <div class="x-trust x-reveal">
+            <div><p class="x-trust__fig x-num x-gold">4.7 ★</p><p><strong><span class="x-ar">تقييم Google</span><span class="x-en">Google rating</span></strong></p></div>
+            <div><p class="x-trust__fig x-num x-gold">1,478</p><p><strong><span class="x-ar">مراجعة من الضيوف</span><span class="x-en">Guest reviews</span></strong></p></div>
+            <div><p class="x-trust__fig x-gold"><span class="x-ar">للعائلة</span><span class="x-en">Family</span></p><p><span class="x-ar">جلسات عائلية مريحة تتسع للجميع.</span><span class="x-en">Comfortable family seating with room for everyone.</span></p></div>
+            <div><p class="x-trust__fig x-gold"><span class="x-ar">سفري</span><span class="x-en">Takeaway</span></p><p><span class="x-ar">طلبات سفري وتوصيل عبر الهاتف.</span><span class="x-en">Takeaway and delivery, ordered by phone.</span></p></div>
+          </div>
+        </section>
+
+        <section class="x-section" id="menu" aria-labelledby="menu-title">
+          <div class="x-head x-reveal">
+            <p class="x-eyebrow"><span class="x-ar">القائمة</span><span class="x-en">The menu</span></p>
+            <h2 id="menu-title"><span class="x-ar">اختر أطباقك، ونرسل الطلب عبر واتساب.</span><span class="x-en">Pick your plates, we'll send the order on WhatsApp.</span></h2>
+            <p class="x-tag"><span class="x-ar">قائمة تجريبية، بدون أسعار · اسأل عن سعر اليوم</span><span class="x-en">Sample menu, no prices · ask for today's price</span></p>
+          </div>
+          <div class="x-tabs x-reveal" role="tablist" id="tabs" aria-label="Menu categories"></div>
+          <div class="x-menuwrap">
+            <div class="x-dishes" id="dishes" role="tabpanel" aria-live="polite"></div>
+            <aside class="x-cart" id="cart" aria-labelledby="cart-title">
+              <h3 id="cart-title"><span><span class="x-ar">طلبك</span><span class="x-en">Your order</span></span><span class="x-count" id="cart-count">0</span></h3>
+              <p class="x-empty" id="cart-empty"><span class="x-ar">أضف أطباقاً من القائمة لتبني طلبك، ثم أرسله إلينا عبر واتساب.</span><span class="x-en">Add dishes from the menu to build your order, then send it to us on WhatsApp.</span></p>
+              <ul id="cart-list"></ul>
+              <a class="x-btn x-btn--metal" id="cart-send" href="https://wa.me/96878006100" target="_blank" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#x-wa"/></svg><span class="x-ar">أرسل الطلب عبر واتساب</span><span class="x-en">Send order on WhatsApp</span></a>
+              <button type="button" class="x-linkbtn" id="cart-clear" hidden><span class="x-ar">إفراغ الطلب</span><span class="x-en">Clear order</span></button>
+              <p class="x-note"><span class="x-ar">الأسعار والتوفر يؤكدها المطعم عند الرد.</span><span class="x-en">The restaurant confirms today's prices and availability when it replies.</span></p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="x-section" id="enquire" aria-labelledby="enq-title">
+          <div class="x-head x-reveal">
+            <p class="x-eyebrow"><span class="x-ar">الحجز والمناسبات</span><span class="x-en">Tables, gatherings, catering</span></p>
+            <h2 id="enq-title"><span class="x-ar">طاولة لليلة، أو وليمة للعائلة كلها.</span><span class="x-en">A table tonight, or a feast for the whole family.</span></h2>
+          </div>
+          <div class="x-enquiry">
+            <div class="x-panel x-panel--arch x-reveal">
+              <h3 class="x-gold"><span class="x-ar">كيف يعمل</span><span class="x-en">How it works</span></h3>
+              <ul>
+                <li><span class="x-ar">اختر نوع الطلب وأخبرنا بالتفاصيل.</span><span class="x-en">Choose the kind of enquiry and add the details.</span></li>
+                <li><span class="x-ar">يفتح واتساب برسالة جاهزة إلى المطعم.</span><span class="x-en">WhatsApp opens with the message ready for the restaurant.</span></li>
+                <li><span class="x-ar">يرد الفريق لتأكيد الموعد والسعر.</span><span class="x-en">The team replies to confirm the time and price.</span></li>
+              </ul>
+            </div>
+            <form class="x-panel x-form x-reveal" id="enq-form" novalidate>
+              <fieldset class="x-types">
+                <legend><span class="x-ar">نوع الطلب</span><span class="x-en">Enquiry type</span></legend>
+                <label><input type="radio" name="type" value="table" checked /><span><span class="x-ar">حجز طاولة</span><span class="x-en">Table</span></span></label>
+                <label><input type="radio" name="type" value="family" /><span><span class="x-ar">تجمع عائلي</span><span class="x-en">Family gathering</span></span></label>
+                <label><input type="radio" name="type" value="catering" /><span><span class="x-ar">تموين مناسبات</span><span class="x-en">Catering</span></span></label>
+              </fieldset>
+              <div class="x-grid2">
+                <label class="x-field"><span><span class="x-ar">الاسم</span><span class="x-en">Name</span></span><input name="name" autocomplete="name" required /></label>
+                <label class="x-field"><span><span class="x-ar">عدد الأشخاص</span><span class="x-en">Guests</span></span><input name="guests" type="number" min="1" inputmode="numeric" /></label>
+                <label class="x-field"><span><span class="x-ar">التاريخ</span><span class="x-en">Date</span></span><input name="date" type="date" /></label>
+                <label class="x-field"><span><span class="x-ar">الوقت المفضل</span><span class="x-en">Preferred time</span></span><input name="time" type="time" /></label>
+              </div>
+              <label class="x-field"><span><span class="x-ar">ملاحظات</span><span class="x-en">Notes</span></span><textarea name="notes" data-ph-ar="مثال: جلسة عائلية، أطباق مفضلة، مكان التوصيل" data-ph-en="E.g. family seating, favourite dishes, delivery location"></textarea></label>
+              <button class="x-btn x-btn--metal x-btn--big" type="submit"><svg aria-hidden="true"><use href="#x-wa"/></svg><span class="x-ar">أرسل الطلب عبر واتساب</span><span class="x-en">Send enquiry on WhatsApp</span></button>
+            </form>
+          </div>
+        </section>
+
+        <section class="x-section" id="visit" aria-labelledby="visit-title">
+          <div class="x-head x-reveal">
+            <p class="x-eyebrow"><span class="x-ar">زورونا</span><span class="x-en">Visit</span></p>
+            <h2 id="visit-title"><span class="x-ar">تعالوا جائعين.</span><span class="x-en">Come hungry.</span></h2>
+          </div>
+          <div class="x-visit">
+            <div class="x-panel x-reveal">
+              <h3><span class="x-ar">مطعم تاج، الغبرة</span><span class="x-en">Taj Restaurant, Al Ghubrah</span></h3>
+              <dl class="x-facts">
+                <div><dt><span class="x-ar">العنوان</span><span class="x-en">Address</span></dt><dd><span class="x-ar">الغبرة، مسقط</span><span class="x-en">Al Ghubrah, Muscat</span></dd></div>
+                <div><dt><span class="x-ar">الهاتف</span><span class="x-en">Phone</span></dt><dd><a href="tel:+96878006100" class="x-ltr">+968 7800 6100</a><br /><a href="tel:+96871514100" class="x-ltr">+968 7151 4100</a></dd></div>
+                <div><dt><span class="x-ar">أوقات العمل</span><span class="x-en">Hours</span></dt><dd><span class="x-ar">اتصل بنا لمعرفة أوقات العمل</span><span class="x-en">Call us for today's timings</span></dd></div>
+                <div><dt><span class="x-ar">الخدمات</span><span class="x-en">Services</span></dt><dd><span class="x-ar">جلسات عائلية · سفري · توصيل بالهاتف</span><span class="x-en">Family seating · takeaway · delivery by phone</span></dd></div>
+              </dl>
+              <div class="x-row">
+                <a class="x-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Taj%20Restaurant%20Al%20Ghubrah%20Muscat" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-pin"/></svg><span class="x-ar">الاتجاهات على الخريطة</span><span class="x-en">Directions on Google Maps</span></a>
+                <a class="x-btn" href="tel:+96878006100"><svg aria-hidden="true"><use href="#x-phone"/></svg><span class="x-ar">اتصل لمعرفة الأوقات</span><span class="x-en">Call for timings</span></a>
+              </div>
+            </div>
+            <div class="x-cta x-reveal">
+              <h3 class="x-gold"><span class="x-ar">جائع الآن؟</span><span class="x-en">Hungry now?</span></h3>
+              <p><span class="x-ar">أرسل طلبك عبر واتساب ونجهزه لك.</span><span class="x-en">Send your order on WhatsApp and we'll get it ready.</span></p>
+              <a class="x-btn x-btn--metal x-btn--big" href="https://wa.me/96878006100" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-wa"/></svg><span class="x-ar">اطلب عبر واتساب</span><span class="x-en">Order on WhatsApp</span></a>
+              <a class="x-btn" href="tel:+96871514100"><svg aria-hidden="true"><use href="#x-phone"/></svg><span class="x-ltr">+968 7151 4100</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p><span class="x-ar">نموذج موقع من</span><span class="x-en">Sample website concept by</span> <a class="link" href="https://www.meridianframe.site.je" target="_blank" rel="noopener">Meridian Frame</a></p>
+        <p><span class="x-ar">مطعم تاج · الغبرة، مسقط، عُمان</span><span class="x-en">Taj Restaurant · Al Ghubrah, Muscat, Oman</span></p>
+      </footer>
+    </div>
+
+    <a class="x-float" href="https://wa.me/96878006100" target="_blank" rel="noopener" data-al-ar="اطلب عبر واتساب" data-al-en="Order on WhatsApp" aria-label="اطلب عبر واتساب"><svg aria-hidden="true"><use href="#x-wa"/></svg></a>
+    <div class="x-bar">
+      <a class="x-btn x-btn--metal" id="bar-order" href="https://wa.me/96878006100" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-wa"/></svg><span class="x-ar">اطلب عبر واتساب</span><span class="x-en">Order on WhatsApp</span> <span class="x-count" id="bar-count" hidden>0</span></a>
+      <a class="x-btn" href="tel:+96878006100" data-al-ar="اتصل بنا" data-al-en="Call us" aria-label="اتصل بنا"><svg aria-hidden="true"><use href="#x-phone"/></svg></a>
+    </div>
+
+    <script src="hark.js"></script>
+    <script type="application/json" id="menu-data">
+      {
+        "cats": [
+          { "id": "rice", "ar": "برياني وأرز", "en": "Biryani & Rice" },
+          { "id": "grills", "ar": "مشاوي", "en": "Grills" },
+          { "id": "curries", "ar": "كاري", "en": "Curries" },
+          { "id": "breads", "ar": "خبز", "en": "Breads" },
+          { "id": "drinks", "ar": "مشروبات", "en": "Drinks" }
+        ],
+        "dishes": [
+          { "id": "chicken-biryani", "cat": "rice", "fav": true, "ar": "برياني دجاج", "en": "Chicken biryani", "dar": "أرز بسمتي معطر بالبهارات مع دجاج طري.", "den": "Fragrant basmati layered with tender, spiced chicken." },
+          { "id": "mutton-mandi", "cat": "rice", "fav": true, "ar": "مندي لحم", "en": "Mutton mandi", "dar": "لحم مطهو ببطء على أرز مدخن.", "den": "Slow-cooked mutton over smoky rice." },
+          { "id": "mutton-biryani", "cat": "rice", "ar": "برياني لحم", "en": "Mutton biryani", "dar": "برياني بقطع اللحم والبهارات الكاملة.", "den": "Biryani with mutton and whole spices." },
+          { "id": "mixed-grill", "cat": "grills", "fav": true, "ar": "مشاوي مشكلة", "en": "Mixed grill", "dar": "تشكيلة من المشاوي على الفحم للمشاركة.", "den": "A charcoal platter made for sharing." },
+          { "id": "chicken-tikka", "cat": "grills", "ar": "تكا دجاج", "en": "Chicken tikka", "dar": "قطع دجاج متبلة بالزبادي والبهارات.", "den": "Chicken marinated in yoghurt and spice." },
+          { "id": "seekh-kebab", "cat": "grills", "ar": "كباب سيخ", "en": "Seekh kebab", "dar": "كباب لحم مفروم على السيخ.", "den": "Minced meat kebabs off the skewer." },
+          { "id": "butter-chicken", "cat": "curries", "fav": true, "ar": "دجاج بالزبدة", "en": "Butter chicken", "dar": "صلصة طماطم كريمية بالزبدة.", "den": "Creamy tomato and butter sauce." },
+          { "id": "mutton-karahi", "cat": "curries", "ar": "كراهي لحم", "en": "Mutton karahi", "dar": "لحم مطبوخ في الكراهي بالطماطم والفلفل.", "den": "Mutton cooked in the karahi with tomato and chilli." },
+          { "id": "dal-tadka", "cat": "curries", "ar": "دال تادكا", "en": "Dal tadka", "dar": "عدس أصفر بتحميسة الثوم والكمون.", "den": "Yellow lentils with garlic and cumin tempering." },
+          { "id": "naan-paratha", "cat": "breads", "fav": true, "ar": "خبز نان وبراتا", "en": "Fresh naan & paratha", "dar": "طازج من التنور إلى المائدة.", "den": "Fresh from the tandoor to the table." },
+          { "id": "garlic-naan", "cat": "breads", "ar": "نان بالثوم", "en": "Garlic naan", "dar": "نان بالثوم والزبدة.", "den": "Naan brushed with garlic butter." },
+          { "id": "fresh-juices", "cat": "drinks", "fav": true, "ar": "عصائر طازجة", "en": "Fresh juices", "dar": "تُعصر عند الطلب.", "den": "Pressed to order." },
+          { "id": "mango-lassi", "cat": "drinks", "ar": "لاسي مانجو", "en": "Mango lassi", "dar": "زبادي بارد بالمانجو.", "den": "Chilled yoghurt with mango." },
+          { "id": "karak-tea", "cat": "drinks", "ar": "شاي كرك", "en": "Karak tea", "dar": "شاي بالحليب والهيل.", "den": "Milk tea with cardamom." }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("x-js");
+        root.setAttribute("data-theme", "dark");
+        var WA = "https://wa.me/96878006100";
+        var data = JSON.parse(document.getElementById("menu-data").textContent);
+        var byId = {};
+        data.dishes.forEach(function (d) { byId[d.id] = d; });
+        var cart = {}, order = [], activeCat = data.cats[0].id;
+        var lang = "ar";
+        try { var s = localStorage.getItem("taj-lang"); if (s === "en" || s === "ar") lang = s; } catch (e) {}
+
+        function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function bi(ar, en) { return '<span class="x-ar">' + esc(ar) + '</span><span class="x-en">' + esc(en) + "</span>"; }
+        function $(id) { return document.getElementById(id); }
+
+        // marquee
+        var items = data.dishes.map(function (d) { return '<span class="x-marquee__item">' + bi(d.ar, d.en) + "</span>"; }).join("");
+        $("marquee").innerHTML = "<div>" + items + '</div><div aria-hidden="true">' + items + "</div>";
+
+        // tabs
+        var tabs = $("tabs");
+        tabs.innerHTML = data.cats.map(function (c) {
+          return '<button type="button" role="tab" id="tab-' + c.id + '" data-cat="' + c.id + '" aria-controls="dishes">' + bi(c.ar, c.en) + "</button>";
+        }).join("");
+        tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-cat]"); if (b) { activeCat = b.dataset.cat; renderMenu(); } });
+        tabs.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          var ids = data.cats.map(function (c) { return c.id; }), i = ids.indexOf(activeCat);
+          var fwd = (e.key === "ArrowRight") !== (root.dir === "rtl");
+          activeCat = ids[(i + (fwd ? 1 : ids.length - 1)) % ids.length];
+          renderMenu(); $("tab-" + activeCat).focus();
+        });
+
+        function qtyHtml(id, q, ar, en) {
+          return '<div class="x-qty"><button type="button" data-dec="' + id + '" aria-label="−">−</button><span>' + q + " " + bi(ar, en) + '</span><button type="button" data-inc="' + id + '" aria-label="+">+</button></div>';
+        }
+        function renderMenu() {
+          [].forEach.call(tabs.children, function (b) {
+            var on = b.dataset.cat === activeCat;
+            b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+          });
+          $("dishes").setAttribute("aria-labelledby", "tab-" + activeCat);
+          $("dishes").innerHTML = data.dishes.filter(function (d) { return d.cat === activeCat; }).map(function (d, i) {
+            var q = cart[d.id] || 0;
+            return '<article class="x-dish" style="animation-delay:' + i * 70 + 'ms">' +
+              (d.fav ? '<span class="x-fav">' + bi("مفضّل لدى الضيوف", "Guest favourite") + "</span>" : "") +
+              "<h3>" + bi(d.ar, d.en) + "</h3><p>" + bi(d.dar, d.den) + '</p><p class="x-price">' + bi("اسأل عن سعر اليوم", "Ask for today's price") + "</p>" +
+              (q ? qtyHtml(d.id, q, "في طلبك", "in your order")
+                 : '<button type="button" class="x-btn" data-inc="' + d.id + '"><svg aria-hidden="true"><use href="#x-wa"/></svg>' + bi("أضف إلى طلب واتساب", "Add to WhatsApp order") + "</button>") +
+              "</article>";
+          }).join("");
+        }
+
+        function message() {
+          var lines = order.filter(function (id) { return cart[id]; }).map(function (id) {
+            return "- " + cart[id] + " × " + (lang === "ar" ? byId[id].ar : byId[id].en);
+          });
+          return lang === "ar"
+            ? "مرحباً مطعم تاج، أود طلب:\n" + lines.join("\n") + "\n\nأرجو تأكيد سعر اليوم ووقت التجهيز. شكراً!"
+            : "Hello Taj Restaurant, I'd like to order:\n" + lines.join("\n") + "\n\nPlease confirm today's price and when it will be ready. Thank you!";
+        }
+        function renderCart() {
+          var ids = order.filter(function (id) { return cart[id]; });
+          var total = ids.reduce(function (n, id) { return n + cart[id]; }, 0);
+          $("cart-count").textContent = total;
+          $("cart-empty").hidden = total > 0;
+          $("cart-clear").hidden = total === 0;
+          $("cart-list").innerHTML = ids.map(function (id) {
+            var d = byId[id];
+            return "<li><span>" + bi(d.ar, d.en) + "</span>" + qtyHtml(id, cart[id], "", "") + "</li>";
+          }).join("");
+          var href = total ? WA + "?text=" + encodeURIComponent(message()) : WA;
+          var send = $("cart-send");
+          send.href = href;
+          send.setAttribute("aria-disabled", total ? "false" : "true");
+          $("bar-order").href = href;
+          $("bar-count").hidden = total === 0;
+          $("bar-count").textContent = total;
+        }
+        function change(id, n) {
+          if (!byId[id]) return;
+          if (order.indexOf(id) < 0) order.push(id);
+          cart[id] = Math.max(0, (cart[id] || 0) + n);
+          renderMenu(); renderCart();
+        }
+        document.addEventListener("click", function (e) {
+          var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+          if (inc) change(inc.dataset.inc, 1);
+          if (dec) change(dec.dataset.dec, -1);
+        });
+        $("cart-clear").addEventListener("click", function () { cart = {}; order = []; renderMenu(); renderCart(); });
+
+        // enquiry
+        var types = { table: ["حجز طاولة", "Table booking"], family: ["تجمع عائلي", "Family gathering"], catering: ["تموين مناسبة", "Catering"] };
+        $("enq-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = e.target.elements, ar = lang === "ar";
+          var picked = e.target.querySelector('input[name="type"]:checked');
+          var t = types[picked ? picked.value : "table"][ar ? 0 : 1];
+          var rows = [
+            [ar ? "الاسم" : "Name", f.namedItem("name").value],
+            [ar ? "عدد الأشخاص" : "Guests", f.namedItem("guests").value],
+            [ar ? "التاريخ" : "Date", f.namedItem("date").value],
+            [ar ? "الوقت المفضل" : "Preferred time", f.namedItem("time").value],
+            [ar ? "ملاحظات" : "Notes", f.namedItem("notes").value]
+          ].filter(function (r) { return r[1].trim(); }).map(function (r) { return r[0] + ": " + r[1].trim(); });
+          var msg = (ar ? "مرحباً مطعم تاج، لدي استفسار: " : "Hello Taj Restaurant, I have an enquiry: ") + t + "\n" + rows.join("\n");
+          window.open(WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        });
+
+        // language
+        function setLang(l) {
+          lang = l;
+          root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+          document.title = l === "ar" ? "مطعم تاج | الغبرة، مسقط" : "Taj Restaurant | Al Ghubrah, Muscat";
+          [].forEach.call(document.querySelectorAll("[data-lang]"), function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+          [].forEach.call(document.querySelectorAll("[data-al-" + l + "]"), function (el) { el.setAttribute("aria-label", el.getAttribute("data-al-" + l)); });
+          [].forEach.call(document.querySelectorAll("[data-ph-" + l + "]"), function (el) { el.placeholder = el.getAttribute("data-ph-" + l); });
+          [].forEach.call(document.querySelectorAll("[data-alt-" + l + "]"), function (el) { el.alt = el.getAttribute("data-alt-" + l); });
+          try { localStorage.setItem("taj-lang", l); } catch (e) {}
+          renderCart();
+        }
+        [].forEach.call(document.querySelectorAll("[data-lang]"), function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+
+        renderMenu(); setLang(lang);
+
+        // scroll reveal
+        var els = document.querySelectorAll(".x-reveal");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+          [].forEach.call(els, function (el) { io.observe(el); });
+        } else { [].forEach.call(els, function (el) { el.classList.add("is-in"); }); }
+      })();
+    </script>
+  </body>
+</html>
